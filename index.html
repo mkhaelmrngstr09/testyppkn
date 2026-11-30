@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ujian Pendidikan Pancasila XI</title>
+<style>
+:root{
+ --bg:#0b1220;--panel:#142238;--line:#293d58;
+ --text:#edf4ff;--muted:#9aacc2;
+ --blue:#58aaff;--cyan:#5ce0d0;
+ --green:#45cf91;--red:#ff7777;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;line-height:1.6;
+}
+.container{max-width:950px;margin:auto;padding:22px 15px 50px}
+header{display:flex;justify-content:space-between;margin-bottom:25px}
+.logo{color:var(--cyan);font-weight:bold;letter-spacing:2px}
+.badge{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:5px 12px;border-radius:20px}
+.hero,.panel,.question{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:18px;padding:25px;margin-bottom:18px;
+}
+.hero{padding:35px}
+.tag{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:2px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.15}
+h2{margin-top:0}
+p{color:var(--muted)}
+.stats{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+.stats span{background:#ffffff0b;padding:8px 12px;border-radius:10px;font-size:13px}
+label.field{display:block;margin:15px 0 7px;font-weight:bold}
+input[type=text],textarea{
+ width:100%;padding:13px;border-radius:10px;
+ border:1px solid var(--line);background:#0b1728;
+ color:white;font-size:15px;outline:none;
+}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--blue)}
+button{
+ padding:12px 18px;border:0;border-radius:10px;
+ background:linear-gradient(90deg,var(--blue),var(--cyan));
+ color:#071322;font-weight:bold;cursor:pointer;font-size:14px;
+}
+button:hover{filter:brightness(1.1)}
+button:disabled{opacity:.35;cursor:not-allowed}
+.secondary{background:#263a55;color:white;border:1px solid var(--line)}
+.danger{background:#713647;color:white}
+.hidden{display:none!important}
+.progress{height:7px;background:#091321;border-radius:20px;margin:15px 0;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0}
+.question{padding:23px}
+.qtop{display:flex;justify-content:space-between;color:var(--cyan);font-size:12px;font-weight:bold}
+.qtext{font-size:18px;font-weight:bold;margin:18px 0}
+.options{display:grid;gap:10px}
+.option{
+ display:flex;gap:12px;padding:13px;
+ border:1px solid var(--line);border-radius:10px;
+ background:#ffffff07;cursor:pointer;
+}
+.option:has(input:checked){border-color:var(--blue);background:#58aaff18}
+.option input{accent-color:var(--cyan);margin-top:5px}
+.navigation{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+.navigation button{flex:1}
+.dots{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.dot{padding:7px 10px;background:#26374f;color:white;border:1px solid var(--line)}
+.dot.active{border-color:var(--blue);background:#23517b}
+.dot.done{background:#17533e;color:#baffd9}
+.notice{padding:12px;border-left:3px solid #ffd477;background:#ffd47712;color:#ffe0a0;border-radius:8px;font-size:13px}
+.score{font-size:55px;font-weight:bold;color:var(--cyan)}
+.review{border-bottom:1px solid var(--line);padding:15px 0}
+.correct{color:var(--green)}
+.wrong{color:var(--red)}
+.answer{background:#0b1728;padding:12px;border-radius:9px;margin-top:8px;color:#c9d8e9}
+.small{font-size:13px}
+footer{text-align:center;color:#667d98;font-size:12px;margin-top:35px}
+@media(max-width:600px){
+ .hero{padding:23px}
+ .question,.panel{padding:17px}
+ .qtext{font-size:16px}
+}
+@media print{
+ body{background:white;color:black}
+ .hero,.panel,.question{background:white;color:black;border:1px solid #aaa}
+ button,header,.navigation{display:none}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">PANCASILA XI</div>
+ <div class="badge">SIMULASI UJIAN</div>
+</header>
+
+<section class="hero" id="intro">
+ <div class="tag">PENDIDIKAN PANCASILA · KELAS XI</div>
+ <h1>Uji Pemahaman<br><span style="color:var(--cyan)">Pancasila & Konstitusi</span></h1>
+ <p>Ujian interaktif berdasarkan materi dan kisi-kisi Pendidikan Pancasila kelas XI.</p>
+
+ <div class="stats">
+  <span>40 Soal Objektif</span>
+  <span>10 Soal Uraian</span>
+  <span>PG Kompleks</span>
+  <span>Benar / Salah</span>
+ </div>
+
+ <div class="notice">
+  Perhatian: Soal PG kompleks memiliki lebih dari satu jawaban benar. Pilih semua jawaban yang tepat.
+ </div>
+
+ <label class="field">Nama Lengkap</label>
+ <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+
+ <label class="field">Kelas</label>
+ <input type="text" id="kelas" placeholder="Contoh: XI TJKT 3">
+
+ <br><br>
+ <button onclick="mulai()">MULAI UJIAN →</button>
+</section>
+
+<section id="ujian" class="hidden">
+
+ <div class="panel">
+  <div class="tag" id="bagian">BAGIAN A</div>
+  <h2 id="judul">Pilihan Ganda</h2>
+  <div id="nomorInfo">Soal 1 dari 50</div>
+  <div class="progress"><div id="bar"></div></div>
+  <p class="small" id="petunjuk"></p>
+  <div class="dots" id="navigasiNomor"></div>
+ </div>
+
+ <div id="tempatSoal"></div>
+
+ <div class="navigation">
+  <button class="secondary" onclick="sebelumnya()" id="prev">← Sebelumnya</button>
+  <button onclick="berikutnya()" id="next">Berikutnya →</button>
+ </div>
+
+ <div class="panel">
+  <h3>Sudah selesai mengerjakan?</h3>
+  <p class="small">Periksa kembali jawaban sebelum mengumpulkan.</p>
+  <button class="danger" onclick="kumpulkan()">KUMPULKAN JAWABAN</button>
+ </div>
+
+</section>
+
+<section id="hasil" class="hidden">
+
+ <div class="hero">
+  <div class="tag">HASIL UJIAN</div>
+  <h1 id="namaHasil"></h1>
+  <p id="kelasHasil"></p>
+  <div class="score" id="skor"></div>
+  <h3 id="predikat"></h3>
+  <p id="detailSkor"></p>
+  <button onclick="lihatPembahasan()">LIHAT PEMBAHASAN</button>
+  <button class="secondary" onclick="window.print()">CETAK HASIL</button>
+ </div>
+
+ <div class="panel hidden" id="pembahasan">
+  <h2>Pembahasan 40 Soal</h2>
+  <div id="daftarPembahasan"></div>
+ </div>
+
+ <div class="panel">
+  <h2>Bagian B — Jawaban Uraian</h2>
+  <p>Berikut jawaban peserta dan pedoman jawaban untuk diperiksa guru.</p>
+  <div id="hasilUraian"></div>
+  <div class="stats">
+   <span>Nilai uraian: ____ / 20</span>
+   <span>Total akhir: ____ / 100</span>
+  </div>
+ </div>
+
+ <button onclick="location.reload()">ULANGI UJIAN</button>
+</section>
+
+<footer>UJIAN PENDIDIKAN PANCASILA KELAS XI</footer>
+</div>
+
+<script>
+const soal=[
+// PG BIASA 1-29
+{t:"pg",q:"Pancasila sebagai ideologi negara berarti ....",o:["Dasar dan pedoman kehidupan berbangsa dan bernegara","Aturan untuk satu lembaga saja","Ideologi yang berlaku saat pemilu","Pengganti budaya daerah"],a:[0],e:"Pancasila adalah dasar negara dan pedoman kehidupan berbangsa."},
+{t:"pg",q:"Ciri utama ideologi terbuka adalah ....",o:["Nilai dasar selalu berubah","Nilai dasar tetap tetapi penerapannya menyesuaikan zaman","Tidak menerima kritik","Dipaksakan penguasa"],a:[1],e:"Nilai dasar tetap, sedangkan penerapan dapat berkembang."},
+{t:"pg",q:"Ideologi tertutup umumnya bersifat ....",o:["Fleksibel","Demokratis sepenuhnya","Kaku, mutlak, dan dogmatis","Terbuka terhadap seluruh aspirasi"],a:[2],e:"Ideologi tertutup cenderung kaku dan dogmatis."},
+{t:"pg",q:"Mengapa Pancasila disebut ideologi terbuka?",o:["Nilai instrumental dan praksis dapat menyesuaikan perkembangan zaman","Nilai dasar dapat dihapus","Mengikuti semua ideologi asing","Hanya berlaku untuk generasi tertentu"],a:[0],e:"Penerapannya dapat menyesuaikan zaman tanpa mengubah jati diri bangsa."},
+{t:"pg",q:"Pancasila berbeda dari liberalisme dan komunisme karena ....",o:["Menolak kepentingan bersama","Menyeimbangkan individu dan kepentingan bersama","Menghapus hak individu","Memaksakan kesamaan harta"],a:[1],e:"Pancasila menyeimbangkan kepentingan individu dan masyarakat."},
+{t:"pg",q:"Pancasila merupakan sumber dari segala sumber hukum negara karena ....",o:["Semua peraturan harus selaras dengan nilai Pancasila","Hanya mengatur hukum adat","Perda lebih tinggi dari Pancasila","Dapat diganti Perpres"],a:[0],e:"Peraturan hukum harus berlandaskan Pancasila."},
+{t:"pg",q:"Pancasila sebagai ideologi pemersatu berarti ....",o:["Mengutamakan satu suku","Menolak budaya daerah","Mempersatukan keberagaman bangsa","Membatasi pergaulan"],a:[2],e:"Pancasila menjadi perekat keberagaman."},
+{t:"pg",q:"Contoh penerapan sila kedua di sekolah adalah ....",o:["Memaksakan pendapat","Menghormati teman dan memperlakukan semua secara manusiawi","Memilih teman berdasarkan daerah","Mengabaikan teman"],a:[1],e:"Sila kedua menekankan kemanusiaan yang adil dan beradab."},
+{t:"pg",q:"Contoh penerapan sila ketiga adalah ....",o:["Menjaga persatuan meskipun berbeda latar belakang","Mengutamakan kelompok sendiri","Menyebarkan permusuhan","Menolak kerja sama"],a:[0],e:"Sila ketiga menekankan Persatuan Indonesia."},
+{t:"pg",q:"Nilai utama sila keempat diwujudkan melalui ....",o:["Persaingan tanpa aturan","Musyawarah untuk mencapai mufakat","Pemaksaan kehendak","Keputusan sepihak"],a:[1],e:"Sila keempat mengutamakan musyawarah dan perwakilan."},
+{t:"pg",q:"Kebijakan yang sesuai dengan sila kelima adalah ....",o:["Pembangunan hanya di kota","Bantuan kelompok tertentu","Pemerataan pembangunan dan akses layanan dasar","Mengurangi kesempatan UMKM"],a:[2],e:"Keadilan sosial diwujudkan melalui pemerataan."},
+{t:"pg",q:"Contoh pemberdayaan ekonomi kerakyatan adalah ....",o:["Akses permodalan dan pelatihan UMKM","Menutup usaha kecil","Menghapus koperasi","Membatasi pelatihan"],a:[0],e:"Akses modal dan pelatihan membantu perkembangan UMKM."},
+{t:"pg",q:"Program bantuan sosial yang disebut dalam materi adalah ....",o:["Pembangunan gedung mewah","PKH, BPNT, dan subsidi energi/pangan","Pengadaan kendaraan pribadi","Pembatasan kesehatan"],a:[1],e:"Materi menyebut PKH, BPNT, dan subsidi energi/pangan."},
+{t:"pg",q:"Peraturan yang berada tepat di bawah UUD NRI Tahun 1945 dalam hierarki materi adalah ....",o:["Peraturan Presiden","Perda Provinsi","Ketetapan MPR","Peraturan Pemerintah"],a:[2],e:"Urutannya dimulai dari UUD 1945 kemudian Ketetapan MPR."},
+{t:"pg",q:"Peraturan yang berada di bawah UU/Perppu adalah ....",o:["Peraturan Pemerintah","Ketetapan MPR","UUD 1945","Perda Kabupaten"],a:[0],e:"Setelah UU/Perppu terdapat Peraturan Pemerintah."},
+{t:"pg",q:"Amandemen pertama UUD 1945 dilakukan pada ....",o:["10 Agustus 2002","19 Oktober 1999","18 Agustus 2000","9 November 2001"],a:[1],e:"Amandemen pertama berlangsung pada 19 Oktober 1999."},
+{t:"pg",q:"Salah satu tujuan amandemen pertama adalah ....",o:["Menghapus DPR","Membatasi kekuasaan Presiden dan memperkuat DPR","Mengubah Pancasila","Menghapus pemilu"],a:[1],e:"Amandemen pertama membatasi kekuasaan Presiden dan memperkuat DPR."},
+{t:"pg",q:"Amandemen kedua UUD 1945 dilaksanakan pada ....",o:["18 Agustus 2000","19 Oktober 1999","9 November 2001","10 Agustus 2002"],a:[0],e:"Amandemen kedua berlangsung 18 Agustus 2000."},
+{t:"pg",q:"Salah satu hasil amandemen ketiga adalah ....",o:["Pemilihan Presiden langsung dan pembentukan lembaga baru","Penghapusan pemerintah daerah","Penghapusan HAM","Penggantian dasar negara"],a:[0],e:"Materi menyebut pemilihan langsung serta DPD, MK, dan KY."},
+{t:"pg",q:"Amandemen keempat dilaksanakan pada ....",o:["19 Oktober 1999","18 Agustus 2000","9 November 2001","10 Agustus 2002"],a:[3],e:"Amandemen keempat berlangsung 10 Agustus 2002."},
+{t:"pg",q:"Semua warga negara termasuk pejabat wajib tunduk pada hukum disebut ....",o:["Kedaulatan hukum","Kekuasaan mutlak","Kebebasan tanpa batas","Hak istimewa"],a:[0],e:"Kedaulatan hukum mengharuskan semua pihak taat hukum."},
+{t:"pg",q:"Salah satu ciri negara hukum adalah ....",o:["Pejabat kebal hukum","Perlindungan hukum yang adil bagi warga negara","Hukum hanya untuk rakyat","Keputusan tidak dapat diuji"],a:[1],e:"Negara hukum memberikan perlindungan hukum yang adil."},
+{t:"pg",q:"Saling mengawasi antarlembaga negara bertujuan ....",o:["Memusatkan kekuasaan","Mencegah penyalahgunaan kekuasaan","Menghapus lembaga negara","Menghilangkan hukum"],a:[1],e:"Pengawasan dan keseimbangan menjaga pemerintahan."},
+{t:"pg",q:"Pemilihan Presiden dilaksanakan ....",o:["Langsung oleh rakyat Indonesia","Oleh satu kementerian","Oleh kepala daerah","Secara turun-temurun"],a:[0],e:"Presiden dipilih secara langsung oleh rakyat."},
+{t:"pg",q:"Pancasila sebagai pandangan hidup berarti ....",o:["Pedoman sikap dan perilaku rakyat","Daftar lembaga negara","Aturan teknis pengadilan","Pengganti UUD"],a:[0],e:"Pancasila menjadi pedoman sikap dan perilaku."},
+{t:"pg",q:"Integrasi nilai Pancasila berarti ....",o:["Mengamalkan satu sila saja","Mengamalkan kelima sila secara utuh dan terpadu","Memisahkan sila","Mengabaikan sila lain"],a:[1],e:"Kelima sila diamalkan secara utuh."},
+{t:"pg",q:"Sikap yang mendukung keutuhan NKRI adalah ....",o:["Menyebarkan separatisme","Menolak kerja sama","Menjaga persatuan dan menolak perpecahan","Mengutamakan konflik"],a:[2],e:"Keutuhan NKRI dijaga melalui persatuan."},
+{t:"pg",q:"Hak asasi manusia adalah ....",o:["Hak khusus pejabat","Hak dasar yang melekat pada manusia sejak lahir","Hadiah kelompok tertentu","Hak yang bebas dihapus"],a:[1],e:"HAM melekat pada setiap manusia sejak lahir."},
+{t:"pg",q:"Hubungan hak dan kewajiban yang tepat adalah ....",o:["Hak tanpa batas","Kewajiban hanya untuk orang dewasa","Harus seimbang dan tidak melanggar hak orang lain","Hak orang lain boleh dilanggar"],a:[2],e:"Hak dan kewajiban harus dijalankan secara seimbang."},
+
+// PG KOMPLEKS 30-37
+{t:"kompleks",q:"Pilih semua ciri ideologi terbuka yang tepat.",o:["Nilai dasar tetap","Penerapan menyesuaikan perkembangan zaman","Berasal dari nilai masyarakat","Harus dipaksakan penguasa"],a:[0,1,2],e:"Ideologi terbuka mempunyai nilai dasar tetap dan penerapan dinamis."},
+{t:"kompleks",q:"Pilih kebijakan yang mencerminkan sila kelima.",o:["Pemerataan pembangunan","Bantuan sosial tepat sasaran","Akses kesehatan dan pendidikan terjangkau","Membatasi perkembangan UMKM"],a:[0,1,2],e:"Pemerataan, bantuan tepat sasaran, dan akses layanan dasar mencerminkan keadilan sosial."},
+{t:"kompleks",q:"Pilih urutan yang benar setelah UU/Perppu.",o:["Peraturan Pemerintah","Peraturan Presiden","Perda Provinsi","Ketetapan MPR"],a:[0,1,2],e:"Setelah UU/Perppu adalah PP, Perpres, Perda Provinsi, dan Perda Kabupaten/Kota."},
+{t:"kompleks",q:"Pokok amandemen kedua menurut materi meliputi ....",o:["Pengaturan otonomi daerah","Penegasan fungsi DPR","Penambahan pasal HAM","Pemilihan Presiden langsung"],a:[0,1,2],e:"Amandemen kedua mencakup otonomi daerah, fungsi DPR, dan HAM."},
+{t:"kompleks",q:"Lembaga yang disebut terbentuk dalam materi amandemen ketiga adalah ....",o:["DPD","Mahkamah Konstitusi","Komisi Yudisial","Dewan Pertimbangan Agung"],a:[0,1,2],e:"Materi menyebut DPD, MK, dan KY."},
+{t:"kompleks",q:"Pilih pernyataan yang benar mengenai Perda yang bertentangan dengan UU.",o:["Dapat batal atau tidak mengikat","Dapat diuji melalui judicial review oleh MA","Tidak dapat dipersoalkan siapa pun","Aturan lebih tinggi mengesampingkan aturan lebih rendah"],a:[0,1,3],e:"Perda dapat diuji melalui MA dan berlaku asas lex superior."},
+{t:"kompleks",q:"Pilih pasangan asas hukum dan maknanya yang tepat.",o:["Lex superior: aturan lebih tinggi mengesampingkan aturan lebih rendah","Lex specialis: aturan khusus mengesampingkan aturan umum","Lex posterior: aturan baru mengesampingkan aturan lama pada tingkat yang sama","Lex superior: aturan lama mengesampingkan aturan baru"],a:[0,1,2],e:"Ketiga asas hukum tersebut sesuai dengan makna pada pilihan pertama sampai ketiga."},
+{t:"kompleks",q:"Pilih tindakan yang mencerminkan pengamalan Pancasila.",o:["Menghormati perbedaan","Bermusyawarah","Menolong sesama tanpa diskriminasi","Memaksakan pendapat pribadi"],a:[0,1,2],e:"Menghormati, bermusyawarah, dan menolong sesama mencerminkan Pancasila."},
+
+// BENAR SALAH 38-40
+{t:"bs",q:"Nilai dasar Pancasila dapat diganti sewaktu-waktu agar mengikuti perkembangan zaman.",a:[1],e:"Salah. Nilai dasar Pancasila tetap."},
+{t:"bs",q:"Pancasila menjadi pedoman untuk mempersatukan keberagaman bangsa Indonesia.",a:[0],e:"Benar. Pancasila merupakan ideologi pemersatu."},
+{t:"bs",q:"Menurut urutan pada materi, Peraturan Presiden berada di atas Peraturan Pemerintah.",a:[1],e:"Salah. PP berada di atas Perpres."}
+];
+
+const uraian=[
+["Jelaskan perbedaan ideologi terbuka dan ideologi tertutup!","Ideologi terbuka memiliki nilai dasar tetap dan penerapan dinamis. Ideologi tertutup bersifat kaku, mutlak, dogmatis, serta cenderung dipaksakan."],
+["Mengapa Pancasila disebut ideologi terbuka?","Karena nilai instrumental dan praksis dapat menyesuaikan perkembangan zaman tanpa mengubah jati diri bangsa."],
+["Berikan tiga contoh penerapan nilai Pancasila di lingkungan sekolah!","Menghormati teman, menjaga persatuan, bermusyawarah, berlaku adil, dan membantu sesama."],
+["Jelaskan tiga contoh kebijakan publik yang mencerminkan sila kelima!","Pemerataan pembangunan, bantuan sosial tepat sasaran, pemberdayaan UMKM, dan akses kesehatan serta pendidikan."],
+["Tuliskan urutan hierarki peraturan perundang-undangan dalam materi!","UUD 1945, Ketetapan MPR, UU/Perppu, PP, Perpres, Perda Provinsi, Perda Kabupaten/Kota."],
+["Sebutkan pokok amandemen pertama dan kedua UUD 1945!","Pertama membatasi kekuasaan Presiden dan memperkuat DPR. Kedua mengatur otonomi daerah, fungsi DPR, dan HAM."],
+["Jelaskan pokok amandemen ketiga dan keempat UUD 1945!","Ketiga mengatur kedaulatan rakyat, pemilihan Presiden langsung, dan lembaga DPD, MK, KY. Keempat mengatur komposisi MPR, penghapusan DPA, serta pendidikan, budaya, dan perekonomian."],
+["Jelaskan makna lex superior, lex specialis, dan lex posterior!","Lex superior: aturan tinggi mengesampingkan aturan rendah. Lex specialis: aturan khusus mengesampingkan aturan umum. Lex posterior: aturan baru mengesampingkan aturan lama pada tingkat sama."],
+["Apa konsekuensi Perda yang bertentangan dengan UU dan bagaimana pengujiannya?","Perda dapat batal atau tidak mengikat dan dapat diuji melalui judicial review oleh Mahkamah Agung."],
+["Jelaskan hubungan hak dan kewajiban warga negara serta berikan contohnya!","Hak dan kewajiban harus seimbang serta tidak melanggar hak orang lain. Contoh: berhak menyampaikan pendapat dan wajib menghormati pendapat orang lain."]
+];
+
+let nama="",kelas="",index=0;
+let jawaban=Array(40).fill(null);
+let jawabanUraian=Array(10).fill("");
+
+function mulai(){
+ nama=document.getElementById("nama").value.trim();
+ kelas=document.getElementById("kelas").value.trim();
+ if(!nama){alert("Masukkan nama terlebih dahulu!");return}
+ document.getElementById("intro").classList.add("hidden");
+ document.getElementById("ujian").classList.remove("hidden");
+ render();
+}
+
+function render(){
+ const total=50;
+ const isEssay=index>=40;
+ const q=soal[index];
+ document.getElementById("bagian").textContent=isEssay?"BAGIAN B":"BAGIAN A";
+ document.getElementById("judul").textContent=isEssay?"Soal Uraian":"Soal Objektif";
+ document.getElementById("nomorInfo").textContent=`Soal ${index+1} dari 50`;
+ document.getElementById("bar").style.width=((index+1)/50*100)+"%";
+ document.getElementById("petunjuk").textContent=isEssay?
+ "Jawablah pertanyaan dengan jelas dan menggunakan kalimat sendiri.":
+ q.t==="kompleks"?"Pilih semua jawaban yang benar. Jawaban kompleks harus tepat seluruhnya.":
+ q.t==="bs"?"Tentukan apakah pernyataan berikut benar atau salah.":"Pilih satu jawaban paling tepat.";
+
+ let nav="";
+ for(let i=0;i<50;i++){
+  let done=i<40?jawaban[i]!==null:jawabanUraian[i-40].trim()!=="";
+  nav+=`<button class="dot ${i===index?"active":""} ${done?"done":""}" onclick="pindah(${i})">${i+1}</button>`;
+ }
+ document.getElementById("navigasiNomor").innerHTML=nav;
+
+ if(!isEssay){
+  let opsi=q.t==="bs"?["Benar","Salah"]:q.o;
+  let html=`<div class="question">
+  <div class="qtop"><span>SOAL ${index+1}</span>
+  <span>${q.t==="kompleks"?"PG KOMPLEKS":q.t==="bs"?"BENAR / SALAH":"PILIHAN GANDA"}</span></div>
+  <div class="qtext">${q.q}</div><div class="options">`;
+
+  opsi.forEach((o,i)=>{
+   let checked=false;
+   if(jawaban[index]!==null)checked=jawaban[index].includes(i);
+   html+=`<label class="option">
+   <input type="${q.t==="kompleks"?"checkbox":"radio"}"
+   name="pilihan" value="${i}" ${checked?"checked":""}>
+   <span>${q.t==="bs"?"":String.fromCharCode(65+i)+". "}${o}</span>
+   </label>`;
+  });
+  html+="</div></div>";
+  document.getElementById("tempatSoal").innerHTML=html;
+
+  document.querySelectorAll('input[name="pilihan"]').forEach(el=>{
+   el.onchange=()=>{
+    if(q.t==="kompleks"){
+     const selected=[...document.querySelectorAll('input[name="pilihan"]:checked')].map(x=>Number(x.value));
+     jawaban[index]=selected.length?selected:null;
+    }else jawaban[index]=[Number(el.value)];
+    renderDots();
+   };
+  });
+ }else{
+  let n=index-40;
+  document.getElementById("tempatSoal").innerHTML=`
+  <div class="question">
+  <div class="qtop"><span>URAIAN ${n+1}</span><span>2 POIN</span></div>
+  <div class="qtext">${uraian[n][0]}</div>
+  <textarea id="isiUraian" placeholder="Tuliskan jawaban kamu...">${jawabanUraian[n]}</textarea>
+  </div>`;
+  document.getElementById("isiUraian").oninput=e=>{
+   jawabanUraian[n]=e.target.value;
+   renderDots();
+  };
+ }
+ document.getElementById("prev").disabled=index===0;
+ document.getElementById("next").textContent=index===49?"Ke awal":"Berikutnya →";
+}
+
+function renderDots(){
+ document.querySelectorAll(".dot").forEach((el,i)=>{
+  let done=i<40?jawaban[i]!==null:jawabanUraian[i-40].trim()!=="";
+  el.classList.toggle("done",done);
+ });
+}
+
+function pindah(i){index=i;render()}
+function sebelumnya(){if(index>0){index--;render()}}
+function berikutnya(){index=index===49?0:index+1;render()}
+
+function kumpulkan(){
+ let kosong=jawaban.filter(x=>x===null).length+
+ jawabanUraian.filter(x=>!x.trim()).length;
+ if(kosong&&!confirm(`Masih ada ${kosong} soal kosong. Tetap kumpulkan?`))return;
+ if(!confirm("Yakin ingin mengumpulkan seluruh jawaban?"))return;
+ hitungHasil();
+}
+
+function hitungHasil(){
+ let benar=0;
+ soal.forEach((q,i)=>{
+  let a=jawaban[i];
+  if(!a)return;
+  if(a.length===q.a.length&&a.every(x=>q.a.includes(x)))benar++;
+ });
+ let nilai=benar*2;
+ document.getElementById("ujian").classList.add("hidden");
+ document.getElementById("hasil").classList.remove("hidden");
+ document.getElementById("namaHasil").textContent=nama;
+ document.getElementById("kelasHasil").textContent="Kelas: "+(kelas||"-");
+ document.getElementById("skor").textContent=nilai+"/80";
+ document.getElementById("detailSkor").textContent=`Jawaban benar ${benar} dari 40 soal objektif.`;
+ document.getElementById("predikat").textContent=
+ nilai>=70?"Sangat baik! Pertahankan prestasimu.":
+ nilai>=50?"Bagus! Terus tingkatkan pemahamanmu.":
+ "Tetap semangat belajar dan coba lagi!";
+
+ let html="";
+ soal.forEach((q,i)=>{
+  let a=jawaban[i];
+  let ok=a&&a.length===q.a.length&&a.every(x=>q.a.includes(x));
+  let jawabanBenar=q.a.map(x=>q.t==="bs"?["Benar","Salah"][x]:String.fromCharCode(65+x)).join(", ");
+  let jawabanKamu=!a?"Kosong":a.map(x=>q.t==="bs"?["Benar","Salah"][x]:String.fromCharCode(65+x)).join(", ");
+  html+=`<div class="review">
+  <b>${i+1}. ${q.q}</b>
+  <p class="${ok?"correct":"wrong"}">${ok?"✓ BENAR":"✕ BELUM TEPAT"}</p>
+  <div class="answer"><b>Jawaban kamu:</b> ${jawabanKamu}<br>
+  <b>Kunci jawaban:</b> ${jawabanBenar}<br>
+  <b>Pembahasan:</b> ${q.e}</div></div>`;
+ });
+ document.getElementById("daftarPembahasan").innerHTML=html;
+
+ let uh="";
+ uraian.forEach((u,i)=>{
+  uh+=`<div class="review">
+  <b>${i+1}. ${u[0]}</b>
+  <p><b>Jawaban peserta:</b><br>${escapeHtml(jawabanUraian[i]||"Belum dijawab")}</p>
+  <div class="answer"><b>Pedoman jawaban:</b><br>${u[1]}</div>
+  </div>`;
+ });
+ document.getElementById("hasilUraian").innerHTML=uh;
+}
+
+function escapeHtml(s){
+ return s.replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function lihatPembahasan(){
+ document.getElementById("pembahasan").classList.toggle("hidden");
+}
+</script>
+</body>
+</html>
